@@ -3,26 +3,25 @@
 2. Sync and enable your GitHub repository
 3. Add [`.travis.yml`](https://docs.travis-ci.com/user/customizing-the-build) to your repository:
   
-        language: java
+        language: node_js
         node_js:
         - '0.10'
         env:
         - GIT_DEPLOY_DIR: www
         script: npm test
         after_success:
-        - git remote set-url origin git@github.com:ultimate-comparisons/ultimate-TSDB-comparison.git
-        - openssl aes-256-cbc -K $encrypted_6225e4dcf582_key -iv $encrypted_6225e4dcf582_iv -in id_rsa.enc -out id_rsa -d
-        - in id_rsa.enc -out id_rsa -d
+        - git remote set-url origin git@github.com:ultimate-comparisons/ultimate-comparison-BASE.git
+        - openssl aes-256-cbc -K $encrypted_08460152d0a3_key -iv $encrypted_08460152d0a3_iv -in id_rsa.enc -out id_rsa -d
         - eval "$(ssh-agent -s)"
         - chmod 600 id_rsa
         - ssh-add id_rsa
         - "./deploy.sh"
         before_install:
         - npm install -g npm
-        - gradle -version
         - java -version
         - npm -version
         - npm install
+
 
 4. Generate an ssh-key:
 `ssh-keygen -t rsa -b 4096 -f id_rsa`
