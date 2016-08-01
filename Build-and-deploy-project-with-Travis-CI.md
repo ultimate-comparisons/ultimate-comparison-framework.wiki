@@ -30,6 +30,6 @@
 (fedora): `gem install travis`
 7. Encrypt the private key:
     `travis encrypt-file id_rsa`
-8. Replace the `openssl ...` comand in `.travis.yml`
+8. Replace the `git remote ...` and `openssl ...` command in `.travis.yml`
 9. Add the encrypted key `id_rsa.enc` to your repository
 11. Add [`deploy.sh`](https://github.com/X1011/git-directory-deploy) to your repository and make it executable
