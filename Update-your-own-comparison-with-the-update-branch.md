@@ -1,4 +1,3 @@
-## Tutorial
 1. Add ultimate-comparison-base as a remote origin:
 
   ```bash
