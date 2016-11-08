@@ -5,7 +5,7 @@
   
         language: node_js
         node_js:
-        - '0.10'
+        - '6'
         env:
         - GIT_DEPLOY_DIR: www
         script: npm test
@@ -17,10 +17,16 @@
         - ssh-add id_rsa
         - "./deploy.sh"
         before_install:
+        - wget https://github.com/jgm/pandoc/releases/download/1.17.2/pandoc-1.17.2-1-amd64.deb
+        - sudo dpkg -i pandoc-1.17.2-1-amd64.deb
+        - rm pandoc-1.17.2-1-amd64.deb
         - npm install -g npm
         - java -version
+        - pandoc -v
         - npm -version
         - npm install
+        sudo: required
+        dist: trusty
 
 
 4. Generate an ssh-key:
